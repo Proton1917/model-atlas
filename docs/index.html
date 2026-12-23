@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>大模型世代图谱 · Model Atlas</title>
+  <meta name="description" content="按能力分档，横向对照 OpenAI、Anthropic 和 Google 的大模型与推理配置。检索模型、查看同档条目，比较不同版本的能力定位。">
+  <link rel="icon" type="image/svg+xml" href="./assets/atlas.svg">
+  <link rel="stylesheet" href="./atlas.css">
+  <script>
+    try { if (localStorage.getItem('atlas.theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+  </script>
+  <script defer src="./data.js"></script>
+  <script defer src="./atlas.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap head-inner">
+      <a class="brand" href="#atlas" aria-label="Model Atlas 首页"><img src="./assets/atlas.svg" alt="" width="66" height="30">Model Atlas</a>
+      <nav aria-label="主导航">
+        <a href="#atlas" aria-current="page">世代图谱</a>
+        <a href="#index">模型索引</a>
+        <a href="#guide">分代说明</a>
+      </nav>
+      <div class="head-actions">
+        <button type="button" id="search" aria-label="搜索模型" aria-haspopup="dialog"><span data-icon="search"></span><span class="search-hint">搜索模型</span><kbd>⌘ K</kbd></button>
+        <button type="button" id="theme" class="icon-button" aria-label="切换深色模式"></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="title">
+      <img class="landscape" src="./assets/alpine.webp" alt="" width="2172" height="724" fetchpriority="high">
+      <div class="intro">
+        <h1 id="title">大模型世代图谱</h1>
+        <p id="subtitle">按能力分档，横向对照三家厂商的模型与配置。</p>
+        <div class="meta" id="meta"></div>
+      </div>
+    </section>
+    <div id="browse">
+      <div class="toolbar">
+        <div id="generations" class="generations" role="group" aria-label="选择世代"></div>
+        <div class="table-actions">
+          <button class="btn" id="filter" aria-label="筛选" aria-haspopup="dialog"><span data-icon="filters"></span><span class="control-label">筛选</span><span id="filter-count" hidden></span></button>
+          <label class="sort btn" id="sorting">
+            <span id="sort-icon"></span><span class="control-label" id="sort-text"></span><span class="caret" data-icon="chevron"></span>
+            <select aria-label="排列顺序" id="sort"></select>
+          </label>
+        </div>
+      </div>
+      <div id="applied" hidden></div>
+      <div id="results"></div>
+      <div class="result-foot">
+        <span id="count" role="status"></span>
+        <button type="button" class="text-button" id="csv"><span data-icon="download"></span>导出 CSV</button>
+      </div>
+    </div>
+    <article id="guide" hidden>
+      <section>
+        <h2>一行代表一个能力档位</h2>
+        <div>
+          <p>横向读，能找到不同厂商中能力定位相近的模型。纵向读，可以跟踪同一产品线各个版本的位置。空格中的短横线表示这一档还没有收录该厂商的条目。</p>
+          <p>以 <button class="inline-link" data-locate="Claude Fable 5">Claude Fable 5</button> 为例，图谱把它选作 G5 标杆。沿着这一行，可以看到 GPT-5.6 Sol Pro Mode、Claude Mythos 5、Gemini 4 Argon 等同档模型。具体到编程、数学或写作，同档模型各有长处。</p>
+        </div>
+      </section>
+      <section>
+        <h2>怎样读半代和加减号</h2>
+        <div>
+          <p>G1 到 G6 标记主世代，半代标记相邻主世代之间的阶段。加号和减号进一步区分相邻位置。以 G5 附近为例，档位从低到高依次为</p>
+          <div class="scale" id="scale"></div>
+          <p>这些符号只表达相对次序。相邻档位的能力差距随任务而变。主世代筛选按数字归组，选择 G5 可以同时看到 G5− 到 G5.5+。</p>
+        </div>
+      </section>
+      <section>
+        <h2>同一模型的不同配置</h2>
+        <div>
+          <p>当推理模式改变了能力定位，图谱会把配置分开记录。例如 <button class="inline-link" data-locate="GPT-6.3 Astra">GPT-6.3 Astra</button> 列在 G5.5，<button class="inline-link" data-locate="GPT-6.3 Astra Persistent">Persistent</button> 列在 G5.5+。两条记录属于同一个基础版本，在图谱中各占一项。</p>
+          <p>点击模型名可以查看它的档位、标注和同档条目。将几个模型加入对比，可以并排查看它们的记录。</p>
+        </div>
+      </section>
+      <section>
+        <h2>标注与资料来源</h2>
+        <div>
+          <p>能力定位采用个人研究分档。常规条目按讨论结果归档，特殊条目的标注随模型名显示。</p>
+          <dl id="key"></dl>
+          <p>能力档位以 2026 年 12 月 22 日《大模型能力世代表》为基础，按后续判断调整。日期按 2026 年 12 月 17 日《大模型世代年表》中的同名模型和对应快照匹配，可能对应预览、发布、接口开放或评测收录时间。日期缺失的条目以短横线表示。</p>
+          <p>年表资料包括 Artificial Analysis、Epoch AI、Miyunel 与厂商公告。其中 Epoch AI 和 Miyunel 的相关记录按 <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a> 汇编，名称和日期格式已整理。</p>
+        </div>
+      </section>
+    </article>
+    <noscript>请启用 JavaScript 查看世代图谱。</noscript>
+  </main>
+  <footer class="wrap"><span>Model Atlas</span><a href="#guide">分代说明</a><button id="top">回到顶部</button></footer>
+  <aside id="tray" hidden aria-label="模型对比"></aside>
+  <dialog id="panel" aria-labelledby="dialog-title">
+    <div id="inside"></div>
+  </dialog>
+  <div class="live" aria-live="polite" id="message"></div>
+</body>
+</html>
