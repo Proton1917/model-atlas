@@ -43,7 +43,14 @@ python3 server.py --export
 
 能力档位来自 2026 年 12 月 22 日《大模型能力世代表》及 12 月 23 日的调整。标注记录个人研究判断。候选代号、传闻预测和暂定分档随模型显示。年表日期来自 2026 年 12 月 17 日《大模型世代年表》，88 条匹配记录保留了对应资料来源或事件类型。日期可能指预览、产品推出、API 开放或评测收录。
 
-年表汇编了厂商公告、Artificial Analysis、Epoch AI 与 Miyunel 等资料。其中 Epoch AI 与 Miyunel 的相关记录按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 汇编，名称、日期和分类经过整理。厂商标志用于识别各自产品。
+## 许可与署名
+
+© 2026 Proton1917。项目的原创源码、文档、图谱设计和模型能力分档中，作者享有权利的部分采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE) 许可。第 2 条列明了 Anthropic 及相关方的授权限制。分发静态网站时，请保留 [许可文本](docs/LICENSE.txt) 和资料署名。
+
+第三方材料沿用各自的授权条款，MITNC-1.0 的限制仅适用于本项目的原创部分。
+
+- 年表资料来自厂商公告、Artificial Analysis、Epoch AI 和 Miyunel。Epoch AI 与 Miyunel 的相关记录按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用，已整理模型名称、日期格式与分类。
+- OpenAI、Anthropic、Google 的名称和标志用于识别产品，商标权归相应权利人所有。
 
 ## 验证
 
